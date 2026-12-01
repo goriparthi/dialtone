@@ -36,6 +36,16 @@ when you ask.
 Rounds are logged to `~/.local/share/dialtone/rounds.jsonl` (rotated at 2 MB). Nothing else is
 stored and nothing is sent anywhere except the probes.
 
+## Install
+
+Download the signed, notarized build for Apple silicon from
+[Releases](https://github.com/goriparthi/dialtone/releases), then:
+
+```sh
+unzip dialtonectl-*-macos-arm64.zip && mkdir -p ~/.local/bin && mv dialtonectl ~/.local/bin/
+dialtonectl status
+```
+
 ## Run it locally
 
 Needs Rust (stable). No crate dependencies yet, so it builds offline.
@@ -45,6 +55,7 @@ make status     # one reading; exit code 0 clear, 1 strained, 2 poor, 3 offline
 make watch      # keep measuring
 make test       # unit tests
 make ci         # everything CI runs
+make release    # sign, notarize and publish (Developer ID and notary profile needed)
 target/release/dialtonectl status --json
 ```
 
