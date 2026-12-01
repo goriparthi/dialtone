@@ -1,0 +1,10 @@
+[package]
+name = "dialtone-core"
+description = "Scoring, smoothing and scheduling for Dialtone. No network, no OS calls."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "dialtone-probe"
+description = "Unprivileged, standard library only probes: UDP DNS round trips and a TCP connect."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+dialtone-core.workspace = true
+
+[lints]
+workspace = true
