@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds dialtonectl, signs it with Developer ID, notarizes it and publishes a GitHub release.
+# Builds dialtonectl, signs and notarizes it as a zip and a DMG, and publishes a GitHub release.
 # Usage: scripts/release.sh   (version comes from Cargo.toml; needs the "redline" notary profile)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -28,10 +28,14 @@ codesign --verify --strict --verbose=2 "$DIST/dialtonectl"
 (cd "$DIST" && ditto -c -k dialtonectl "$ZIP")
 xcrun notarytool submit "$DIST/$ZIP" --keychain-profile "$PROFILE" --wait
 (cd "$DIST" && shasum -a 256 "$ZIP" > "$ZIP.sha256")
+scripts/package-dmg.sh "$DIST" "$TAG" "$IDENTITY"
+DMG="Dialtone-$TAG-macos-arm64.dmg"
 
 git tag -a "$TAG" -m "Dialtone $TAG" && git push origin "$TAG"
-gh release create "$TAG" "$DIST/$ZIP" "$DIST/$ZIP.sha256" --title "Dialtone $TAG" --notes-file - <<EOF
+gh release create "$TAG" "$DIST/$DMG" "$DIST/$DMG.sha256" "$DIST/$ZIP" "$DIST/$ZIP.sha256" --title "Dialtone $TAG" --notes-file - <<EOF
 Command line preview for Apple silicon Macs, signed and notarized. The tray app comes next.
+
+Open \`$DMG\` and copy \`dialtonectl\` to \`~/.local/bin\`, or from the zip:
 
 \`\`\`sh
 unzip $ZIP && mkdir -p ~/.local/bin && mv dialtonectl ~/.local/bin/

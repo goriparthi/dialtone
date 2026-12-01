@@ -38,8 +38,9 @@ stored and nothing is sent anywhere except the probes.
 
 ## Install
 
-Download the signed, notarized build for Apple silicon from
-[Releases](https://github.com/goriparthi/dialtone/releases), then:
+Download the signed, notarized DMG or zip for Apple silicon from
+[Releases](https://github.com/goriparthi/dialtone/releases). From the DMG, copy `dialtonectl` to
+`~/.local/bin`; from the zip:
 
 ```sh
 unzip dialtonectl-*-macos-arm64.zip && mkdir -p ~/.local/bin && mv dialtonectl ~/.local/bin/
